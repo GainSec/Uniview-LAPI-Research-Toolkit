@@ -1,0 +1,76 @@
+{
+  "name": "dtm600-validated",
+  "description": "DTM-600 validation profile. This reuses the generic Uniview LAPI surface and records the device family where the toolkit was exercised.",
+  "validated_on": [
+    "Digital Ally ThermoVu DTM-600",
+    "Uniview OET-213H-NB",
+    "Firmware branch observed in this research release: QPTS-B2209.3.70.CEN001.200707"
+  ],
+  "extends": "generic-uniview",
+  "endpoints": [
+    {
+      "id": "system.device_basic_info",
+      "path": "/LAPI/V1.0/System/DeviceBasicInfo",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Device model, serial, firmware, and hardware identifiers.",
+      "risk": 0
+    },
+    {
+      "id": "auth.rsa_public_key",
+      "path": "/LAPI/V1.0/System/Security/RSA",
+      "methods": ["GET"],
+      "category": "auth",
+      "description": "RSA public key used by some login flows.",
+      "risk": 0
+    },
+    {
+      "id": "debug.telnet",
+      "path": "/LAPI/V1.0/Channel/0/NetWork/Telnet",
+      "methods": ["GET", "PUT"],
+      "category": "debug",
+      "description": "Telnet service status or control observed on the DTM-600 target.",
+      "risk": 4
+    },
+    {
+      "id": "debug.onvif_debug",
+      "path": "/LAPI/V1.0/Channel/0/Demo/OnvifDebug",
+      "methods": ["GET", "PUT"],
+      "category": "debug",
+      "description": "ONVIF debug/authentication toggles observed in the DTM-600 LAPI surface.",
+      "risk": 4
+    },
+    {
+      "id": "pacs.device_info",
+      "path": "/LAPI/V1.0/PACS/DeviceInfo",
+      "methods": ["GET"],
+      "category": "pacs",
+      "description": "PACS/access-control device information.",
+      "risk": 1
+    },
+    {
+      "id": "pacs.work_status",
+      "path": "/LAPI/V1.0/PACS/Controller/WorkStatus",
+      "methods": ["GET"],
+      "category": "pacs",
+      "description": "PACS controller work status.",
+      "risk": 1
+    },
+    {
+      "id": "face.people_libraries",
+      "path": "/LAPI/V1.0/PeopleLibraries/",
+      "methods": ["GET", "POST"],
+      "category": "face",
+      "description": "Face/person library root.",
+      "risk": 3
+    },
+    {
+      "id": "pacs.gate_open",
+      "path": "/LAPI/V1.0/Intelligent/GateContrl?Open",
+      "methods": ["POST"],
+      "category": "pacs",
+      "description": "Gate/relay open action where supported.",
+      "risk": 4
+    }
+  ]
+}

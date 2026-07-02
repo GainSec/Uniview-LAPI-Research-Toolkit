@@ -1,0 +1,328 @@
+{
+  "name": "generic-uniview",
+  "description": "Baseline Uniview/OEM LAPI endpoint profile for authorized research. Endpoints may vary by model, firmware branch, and feature license.",
+  "validated_on": [
+    "Digital Ally ThermoVu DTM-600 / Uniview OET-213H-NB"
+  ],
+  "risk_scale": {
+    "0": "passive identification",
+    "1": "low-risk read",
+    "2": "sensitive read or diagnostic action",
+    "3": "configuration change or service exposure",
+    "4": "destructive or physical/security-impacting action"
+  },
+  "endpoints": [
+    {
+      "id": "system.device_basic_info",
+      "path": "/LAPI/V1.0/System/DeviceBasicInfo",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Device model, serial, firmware, and hardware identifiers.",
+      "risk": 0
+    },
+    {
+      "id": "system.device_run_info",
+      "path": "/LAPI/V1.0/System/DeviceRunInfo",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Runtime status such as uptime and resource state.",
+      "risk": 0
+    },
+    {
+      "id": "system.reboot",
+      "path": "/LAPI/V1.0/System/Reboot",
+      "methods": ["PUT"],
+      "category": "system",
+      "description": "Reboot the device.",
+      "risk": 4
+    },
+    {
+      "id": "system.factory_reset",
+      "path": "/LAPI/V1.0/System/FactoryReset",
+      "methods": ["PUT"],
+      "category": "system",
+      "description": "Factory reset the device.",
+      "risk": 4
+    },
+    {
+      "id": "system.logs",
+      "path": "/LAPI/V1.0/System/Logs",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "System logs.",
+      "risk": 1
+    },
+    {
+      "id": "system.time",
+      "path": "/LAPI/V1.0/System/TimePrivate",
+      "methods": ["GET", "PUT"],
+      "category": "system",
+      "description": "System time configuration.",
+      "risk": 2
+    },
+    {
+      "id": "system.ntp",
+      "path": "/LAPI/V1.0/System/Time/NTP",
+      "methods": ["GET", "PUT"],
+      "category": "system",
+      "description": "NTP configuration.",
+      "risk": 2
+    },
+    {
+      "id": "system.config_url",
+      "path": "/LAPI/V1.0/System/ConfigurationInfoURL",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Configuration backup URL.",
+      "risk": 2
+    },
+    {
+      "id": "system.config_backup",
+      "path": "/LAPI/V1.0/System/ConfigurationInfo/",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Full configuration backup when exposed.",
+      "risk": 3
+    },
+    {
+      "id": "system.diagnosis_url",
+      "path": "/LAPI/V1.0/System/Diagnosis/FileURL",
+      "methods": ["GET"],
+      "category": "system",
+      "description": "Diagnostic bundle URL.",
+      "risk": 2
+    },
+    {
+      "id": "auth.login",
+      "path": "/LAPI/V1.0/System/Security/Login",
+      "methods": ["POST"],
+      "category": "auth",
+      "description": "Web login endpoint.",
+      "risk": 1
+    },
+    {
+      "id": "auth.rsa_public_key",
+      "path": "/LAPI/V1.0/System/Security/RSA",
+      "methods": ["GET"],
+      "category": "auth",
+      "description": "RSA public key used by some login flows.",
+      "risk": 0
+    },
+    {
+      "id": "auth.users",
+      "path": "/LAPI/V1.0/Channel/0/System/Users",
+      "methods": ["GET"],
+      "category": "auth",
+      "description": "User enumeration endpoint.",
+      "risk": 2
+    },
+    {
+      "id": "auth.access_policy",
+      "path": "/LAPI/V1.0/System/Security/AccessPolicy",
+      "methods": ["GET", "PUT"],
+      "category": "auth",
+      "description": "Password and access policy settings.",
+      "risk": 3
+    },
+    {
+      "id": "auth.http_auth",
+      "path": "/LAPI/V1.0/NetWork/HttpAuth",
+      "methods": ["GET", "PUT"],
+      "category": "auth",
+      "description": "HTTP authentication mode.",
+      "risk": 3
+    },
+    {
+      "id": "network.interfaces",
+      "path": "/LAPI/V1.0/Network/Interfaces/1",
+      "methods": ["GET", "PUT"],
+      "category": "network",
+      "description": "Primary network interface configuration.",
+      "risk": 3
+    },
+    {
+      "id": "network.dns",
+      "path": "/LAPI/V1.0/NetWork/DNS",
+      "methods": ["GET", "PUT"],
+      "category": "network",
+      "description": "DNS resolver configuration.",
+      "risk": 2
+    },
+    {
+      "id": "network.ports",
+      "path": "/LAPI/V1.0/NetWork/Port",
+      "methods": ["GET"],
+      "category": "network",
+      "description": "Network service port configuration.",
+      "risk": 1
+    },
+    {
+      "id": "network.https",
+      "path": "/LAPI/V1.0/NetWork/HTTPS",
+      "methods": ["GET", "PUT"],
+      "category": "network",
+      "description": "HTTPS settings.",
+      "risk": 3
+    },
+    {
+      "id": "network.ssl_certificate",
+      "path": "/LAPI/V1.0/Network/HTTPS_SSLCERT",
+      "methods": ["GET"],
+      "category": "network",
+      "description": "HTTPS certificate metadata or material, depending on firmware.",
+      "risk": 2
+    },
+    {
+      "id": "network.wifi_scan",
+      "path": "/LAPI/V1.0/NetWork/WiFi/ScanInfo",
+      "methods": ["GET"],
+      "category": "network",
+      "description": "Wi-Fi scan results where supported.",
+      "risk": 1
+    },
+    {
+      "id": "debug.telnet",
+      "path": "/LAPI/V1.0/Channel/0/NetWork/Telnet",
+      "methods": ["GET", "PUT"],
+      "category": "debug",
+      "description": "Telnet service status or control on affected devices.",
+      "risk": 4
+    },
+    {
+      "id": "debug.onvif_debug",
+      "path": "/LAPI/V1.0/Channel/0/Demo/OnvifDebug",
+      "methods": ["GET", "PUT"],
+      "category": "debug",
+      "description": "ONVIF debug/authentication toggles on affected devices.",
+      "risk": 4
+    },
+    {
+      "id": "debug.network_detect",
+      "path": "/LAPI/V1.0/Channel/0/Demo/NetDetect",
+      "methods": ["GET", "POST"],
+      "category": "debug",
+      "description": "Network diagnostic helper.",
+      "risk": 2
+    },
+    {
+      "id": "firmware.upgrade_info",
+      "path": "/LAPI/V1.0/System/UpgradeInfo",
+      "methods": ["GET"],
+      "category": "firmware",
+      "description": "Firmware upgrade metadata.",
+      "risk": 1
+    },
+    {
+      "id": "firmware.update_status",
+      "path": "/LAPI/V1.0/System/UpdateStatus",
+      "methods": ["GET"],
+      "category": "firmware",
+      "description": "Firmware update status.",
+      "risk": 0
+    },
+    {
+      "id": "firmware.upload",
+      "path": "/LAPI/V1.0/System/UploadFirmware",
+      "methods": ["POST"],
+      "category": "firmware",
+      "description": "Firmware upload endpoint.",
+      "risk": 4
+    },
+    {
+      "id": "media.live_stream",
+      "path": "/LAPI/V1.0/Channel/0/Media/LivingStream",
+      "methods": ["GET"],
+      "category": "media",
+      "description": "Live stream URL or configuration.",
+      "risk": 1
+    },
+    {
+      "id": "media.snapshot_url",
+      "path": "/LAPI/V1.0/Channels/0/Media/SnapshotURL",
+      "methods": ["GET"],
+      "category": "media",
+      "description": "Snapshot URL.",
+      "risk": 1
+    },
+    {
+      "id": "media.capture",
+      "path": "/LAPI/V1.0/Media/Capture",
+      "methods": ["POST"],
+      "category": "media",
+      "description": "Trigger still-image capture.",
+      "risk": 1
+    },
+    {
+      "id": "image.osd",
+      "path": "/LAPI/V1.0/Channel/0/Media/OSD",
+      "methods": ["GET", "PUT"],
+      "category": "image",
+      "description": "On-screen display settings.",
+      "risk": 2
+    },
+    {
+      "id": "image.privacy_mask",
+      "path": "/LAPI/V1.0/Channel/0/Media/PrivacyMask",
+      "methods": ["GET", "PUT"],
+      "category": "image",
+      "description": "Privacy mask settings.",
+      "risk": 2
+    },
+    {
+      "id": "smart.mode",
+      "path": "/LAPI/V1.0/Smart/Mode",
+      "methods": ["GET", "PUT"],
+      "category": "smart",
+      "description": "Smart analytics mode.",
+      "risk": 2
+    },
+    {
+      "id": "smart.face_enable",
+      "path": "/LAPI/V1.0/Smart/FaceEnable",
+      "methods": ["GET", "PUT"],
+      "category": "face",
+      "description": "Face analytics enablement where supported.",
+      "risk": 3
+    },
+    {
+      "id": "face.people_libraries",
+      "path": "/LAPI/V1.0/PeopleLibraries/",
+      "methods": ["GET", "POST"],
+      "category": "face",
+      "description": "Face/person library root where supported.",
+      "risk": 3
+    },
+    {
+      "id": "face.people_library_basic_info",
+      "path": "/LAPI/V1.0/PeopleLibraries/BasicInfo",
+      "methods": ["GET"],
+      "category": "face",
+      "description": "Face/person library basic information.",
+      "risk": 2
+    },
+    {
+      "id": "pacs.device_info",
+      "path": "/LAPI/V1.0/PACS/DeviceInfo",
+      "methods": ["GET"],
+      "category": "pacs",
+      "description": "PACS/access-control device information where supported.",
+      "risk": 1
+    },
+    {
+      "id": "pacs.work_status",
+      "path": "/LAPI/V1.0/PACS/Controller/WorkStatus",
+      "methods": ["GET"],
+      "category": "pacs",
+      "description": "Access-control controller status where supported.",
+      "risk": 1
+    },
+    {
+      "id": "pacs.gate_open",
+      "path": "/LAPI/V1.0/Intelligent/GateContrl?Open",
+      "methods": ["POST"],
+      "category": "pacs",
+      "description": "Gate/relay open action where supported.",
+      "risk": 4
+    }
+  ]
+}
